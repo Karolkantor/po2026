@@ -2,8 +2,7 @@ package symulator;
 
 public class Samochod {
     private static final double WAGA_NADWOZIA = 800.0; // kg
-    private static final double WSPOLCZYNNIK_PREDKOSCI = 30.0;
-    private static final double PREDKOSC_MAX_WSTECZ = 30.0; // km/h
+    private static final double A = 0.03; //  V = A * obr * przelozenie
 
     private boolean stanWlaczenia;
     private String nrRejest;
@@ -24,20 +23,11 @@ public class Samochod {
         this.aktualnaPozycja = pozycjaStartowa;
         this.stanWlaczenia = false;
     }
-
     public Samochod() {
         this("KR 00000", "Nieznany", 180.0, new Silnik(), new SkrzyniaBiegow(), new Pozycja());
     }
 
-
     public void wlacz() {
-        if (stanWlaczenia) {
-            return;
-        }
-        if (skrzynia.getAktBieg() != 0 && !skrzynia.getSprzeglo().isWcisniete()) {
-            System.out.println("  [!] Nie można włączyć silnika na biegu bez wciśniętego sprzęgła.");
-            return;
-        }
         silnik.uruchom();
         stanWlaczenia = true;
     }
@@ -48,58 +38,16 @@ public class Samochod {
         stanWlaczenia = false;
     }
 
-
-    public void przyspiesz(int obroty) {
-        if (!stanWlaczenia) {
-            System.out.println("  [!] Silnik jest wyłączony.");
-            return;
-        }
-        silnik.zwiekszObroty(obroty);
-
-        boolean maxObroty = silnik.getObroty() >= silnik.getMaxObroty();
-        boolean mogeWyzej = skrzynia.getAktBieg() > 0
-                && skrzynia.getAktBieg() < skrzynia.getIloscBiegow();
-        if (maxObroty && mogeWyzej) {
-            Sprzeglo sprzeglo = skrzynia.getSprzeglo();
-            sprzeglo.wcisnij();
-            skrzynia.zwiekszBieg();
-            sprzeglo.zwolnij();
-            silnik.zmniejszObroty((int) (silnik.getObroty() * 0.4));
-        }
-    }
-
-
-    public void zwolnij(int obroty) {
-        if (!stanWlaczenia) {
-            System.out.println("  [!] Silnik jest wyłączony.");
-            return;
-        }
-        silnik.zmniejszObroty(obroty);
-
-        boolean niskieObroty = silnik.getObroty() <= 1200;
-        if (niskieObroty && skrzynia.getAktBieg() > 1) {
-            Sprzeglo sprzeglo = skrzynia.getSprzeglo();
-            sprzeglo.wcisnij();
-            skrzynia.zmniejszBieg();
-            sprzeglo.zwolnij();
-            silnik.zwiekszObroty(1500);
-        }
-    }
-
-
     public double jedzDo(Pozycja cel) {
         double predkosc = getAktPredkosc();
-        if (predkosc == 0) {
+        if (predkosc <= 0) {
             System.out.println("  [!] " + model + " nie może jechać (włączony? bieg? sprzęgło?).");
             return -1;
-        }
-        if (predkosc < 0) {
-            System.out.println("  (" + model + " jedzie tyłem)");
         }
         double dystans = aktualnaPozycja.odleglosc(cel);
         aktualnaPozycja.aktualizujPozycje(cel.getX() - aktualnaPozycja.getX(),
                 cel.getY() - aktualnaPozycja.getY());
-        return dystans / Math.abs(predkosc);
+        return dystans / predkosc;
     }
 
     public double getWaga() {
@@ -111,10 +59,7 @@ public class Samochod {
         if (!stanWlaczenia || skrzynia.getAktBieg() == 0 || skrzynia.getSprzeglo().isWcisniete()) {
             return 0;
         }
-        double v = silnik.getObroty() / (skrzynia.getAktPrzelozenie() * WSPOLCZYNNIK_PREDKOSCI);
-        if (skrzynia.isWsteczny()) {
-            return -Math.min(v, PREDKOSC_MAX_WSTECZ);
-        }
+        double v = A * silnik.getObroty() * skrzynia.getAktPrzelozenie();
         return Math.min(v, predkoscMax);
     }
 

@@ -1,5 +1,6 @@
 package symulator;
 
+
 public class Pozycja {
     private double x;
     private double y;
@@ -28,6 +29,22 @@ public class Pozycja {
 
     public String getPozycja() {
         return "(" + x + ", " + y + ")";
+    }
+
+    public void przemiesc(double dt, double V, Pozycja cel) {
+        if (dt <= 0 || V <= 0) {
+            return;
+        }
+        double dystans = odleglosc(cel);
+        double krok = V * dt / 3600.0;
+        if (krok >= dystans) {
+            this.x = cel.x;
+            this.y = cel.y;
+            return;
+        }
+
+        this.x += (cel.x - this.x) / dystans * krok;
+        this.y += (cel.y - this.y) / dystans * krok;
     }
 
     public double odleglosc(Pozycja inna) {

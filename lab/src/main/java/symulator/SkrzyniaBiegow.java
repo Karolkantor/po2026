@@ -1,11 +1,9 @@
 package symulator;
 
 public class SkrzyniaBiegow extends Komponent {
-    private static final double PRZELOZENIE_WSTECZNE = 3.2;
-
-    private int aktualnyBieg;        // -1 = wsteczny, 0 = luz, 1..iloscBiegow = biegi do przodu
+    private int aktualnyBieg;        // 0 = luz
     private int iloscBiegow;
-    private double[] przelozenia;    // indeks = numer biegu, [0] = luz
+    private double[] przelozenia;
     private Sprzeglo sprzeglo;
 
     public SkrzyniaBiegow() {
@@ -16,10 +14,9 @@ public class SkrzyniaBiegow extends Komponent {
         super(nazwa, waga, cena);
         this.sprzeglo = sprzeglo;
         this.iloscBiegow = 5;
-        this.przelozenia = new double[]{0.0, 3.6, 2.1, 1.4, 1.0, 0.8};
+        this.przelozenia = new double[]{0.0, 0.3, 0.5, 0.75, 1.0, 1.25};
         this.aktualnyBieg = 0;
     }
-
 
     public boolean zwiekszBieg() {
         if (!sprzeglo.isWcisniete()) {
@@ -34,14 +31,13 @@ public class SkrzyniaBiegow extends Komponent {
         return true;
     }
 
-
     public boolean zmniejszBieg() {
         if (!sprzeglo.isWcisniete()) {
             System.out.println("  [!] Nie można zmienić biegu - sprzęgło nie jest wciśnięte.");
             return false;
         }
-        if (aktualnyBieg <= -1) {
-            System.out.println("  [!] Już jest bieg wsteczny.");
+        if (aktualnyBieg <= 0) {
+            System.out.println("  [!] Już jest luz.");
             return false;
         }
         aktualnyBieg--;
@@ -56,26 +52,8 @@ public class SkrzyniaBiegow extends Komponent {
         return aktualnyBieg;
     }
 
-
     public double getAktPrzelozenie() {
-        if (aktualnyBieg < 0) {
-            return PRZELOZENIE_WSTECZNE;
-        }
         return przelozenia[aktualnyBieg];
-    }
-
-    public boolean isWsteczny() {
-        return aktualnyBieg < 0;
-    }
-
-    public String getNazwaBiegu() {
-        if (aktualnyBieg < 0) {
-            return "R";
-        }
-        if (aktualnyBieg == 0) {
-            return "N";
-        }
-        return String.valueOf(aktualnyBieg);
     }
 
     public int getIloscBiegow() {
@@ -88,7 +66,7 @@ public class SkrzyniaBiegow extends Komponent {
 
     @Override
     public String toString() {
-        return super.toString() + ", bieg: " + getNazwaBiegu() + "/" + iloscBiegow
+        return super.toString() + ", bieg: " + aktualnyBieg + "/" + iloscBiegow
                 + ", przełożenie: " + getAktPrzelozenie();
     }
 }
