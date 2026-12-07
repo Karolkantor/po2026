@@ -1,4 +1,4 @@
-package symulator;
+package agh.po.symulator;
 
 import java.time.LocalDate;
 import java.util.ArrayList;

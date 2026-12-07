@@ -2,7 +2,6 @@ package agh.po.symulator;
 
 import org.junit.Test;
 import static org.junit.Assert.*;
-import symulator.Pozycja;
 
 
 public class PozycjaTest {

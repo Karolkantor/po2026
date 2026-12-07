@@ -1,4 +1,4 @@
-package symulator;
+package agh.po.symulator;
 
 public class Samochod {
     private static final double WAGA_NADWOZIA = 800.0; // kg
@@ -28,6 +28,10 @@ public class Samochod {
     }
 
     public void wlacz() {
+        if (skrzynia.getAktBieg() != 0) {
+            System.out.println("  [!] Nie można uruchomić silnika na wrzuconym biegu.");
+            return;
+        }
         silnik.uruchom();
         stanWlaczenia = true;
     }
@@ -38,8 +42,24 @@ public class Samochod {
         stanWlaczenia = false;
     }
 
+    public void przyspiesz(int deltaObroty) {
+        if (!stanWlaczenia) {
+            System.out.println("  [!] Silnik wyłączony.");
+            return;
+        }
+        silnik.zwiekszObroty(deltaObroty);
+    }
+
+    public void zwolnij(int deltaObroty) {
+        if (!stanWlaczenia) {
+            System.out.println("  [!] Silnik wyłączony.");
+            return;
+        }
+        silnik.zmniejszObroty(deltaObroty);
+    }
+
     public double jedzDo(Pozycja cel) {
-        double predkosc = getAktPredkosc();
+        double predkosc = Math.abs(getAktPredkosc());   // kierunek wyznacza cel, nie znak
         if (predkosc <= 0) {
             System.out.println("  [!] " + model + " nie może jechać (włączony? bieg? sprzęgło?).");
             return -1;
@@ -55,12 +75,14 @@ public class Samochod {
                 + skrzynia.getSprzeglo().getWaga();
     }
 
+    /** Ujemna prędkość = jazda na wstecznym. */
     public double getAktPredkosc() {
         if (!stanWlaczenia || skrzynia.getAktBieg() == 0 || skrzynia.getSprzeglo().isWcisniete()) {
             return 0;
         }
         double v = A * silnik.getObroty() * skrzynia.getAktPrzelozenie();
-        return Math.min(v, predkoscMax);
+        double ograniczona = Math.min(Math.abs(v), predkoscMax);
+        return Math.signum(v) * ograniczona;
     }
 
     public Pozycja getAktPozycja() {

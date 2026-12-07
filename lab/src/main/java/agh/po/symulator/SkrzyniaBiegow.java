@@ -1,7 +1,10 @@
-package symulator;
+package agh.po.symulator;
 
 public class SkrzyniaBiegow extends Komponent {
-    private int aktualnyBieg;        // 0 = luz
+    private static final int WSTECZNY = -1;
+    private static final double PRZELOZENIE_WSTECZNEGO = -0.3;
+
+    private int aktualnyBieg;        // 0 = luz, -1 = wsteczny
     private int iloscBiegow;
     private double[] przelozenia;
     private Sprzeglo sprzeglo;
@@ -27,7 +30,7 @@ public class SkrzyniaBiegow extends Komponent {
             System.out.println("  [!] Już jest najwyższy bieg.");
             return false;
         }
-        aktualnyBieg++;
+        aktualnyBieg++;   // ze wstecznego (-1) przechodzi na luz (0)
         return true;
     }
 
@@ -36,12 +39,34 @@ public class SkrzyniaBiegow extends Komponent {
             System.out.println("  [!] Nie można zmienić biegu - sprzęgło nie jest wciśnięte.");
             return false;
         }
+        if (aktualnyBieg == WSTECZNY) {
+            System.out.println("  [!] Już jest wsteczny.");
+            return false;
+        }
         if (aktualnyBieg <= 0) {
             System.out.println("  [!] Już jest luz.");
             return false;
         }
         aktualnyBieg--;
         return true;
+    }
+
+    /** Wrzuca bieg wsteczny - tylko z luzu i przy wciśniętym sprzęgle. */
+    public boolean wrzucWsteczny() {
+        if (!sprzeglo.isWcisniete()) {
+            System.out.println("  [!] Nie można zmienić biegu - sprzęgło nie jest wciśnięte.");
+            return false;
+        }
+        if (aktualnyBieg != 0) {
+            System.out.println("  [!] Wsteczny można wrzucić tylko z luzu.");
+            return false;
+        }
+        aktualnyBieg = WSTECZNY;
+        return true;
+    }
+
+    public boolean isWsteczny() {
+        return aktualnyBieg == WSTECZNY;
     }
 
     public void zerujBieg() {
@@ -53,6 +78,9 @@ public class SkrzyniaBiegow extends Komponent {
     }
 
     public double getAktPrzelozenie() {
+        if (aktualnyBieg == WSTECZNY) {
+            return PRZELOZENIE_WSTECZNEGO;
+        }
         return przelozenia[aktualnyBieg];
     }
 
@@ -66,7 +94,8 @@ public class SkrzyniaBiegow extends Komponent {
 
     @Override
     public String toString() {
-        return super.toString() + ", bieg: " + aktualnyBieg + "/" + iloscBiegow
+        String bieg = (aktualnyBieg == WSTECZNY) ? "R" : String.valueOf(aktualnyBieg);
+        return super.toString() + ", bieg: " + bieg + "/" + iloscBiegow
                 + ", przełożenie: " + getAktPrzelozenie();
     }
 }

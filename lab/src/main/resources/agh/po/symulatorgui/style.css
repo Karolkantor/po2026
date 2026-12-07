@@ -1,0 +1,146 @@
+/* Ogólne tło i czcionka aplikacji */
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #f1f5f9;
+}
+
+/* Górny pasek z wyborem samochodu */
+.top-bar {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cbd5e1;
+    -fx-border-width: 0 0 1 0;
+}
+
+/* Lewy panel przewijany */
+.scroll-pane {
+    -fx-background-color: #e2e8f0;
+    -fx-background: #e2e8f0;
+    -fx-border-color: #cbd5e1;
+    -fx-border-width: 0 1 0 0;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+/* Zwijane panele (TitledPane) */
+.titled-pane {
+    -fx-text-fill: #f8fafc;
+}
+
+.titled-pane > .title {
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 6 6 0 0;
+    -fx-padding: 8 12 8 12;
+    -fx-cursor: hand;
+}
+
+.titled-pane > .title > .text {
+    -fx-fill: #f8fafc;
+    -fx-font-weight: bold;
+}
+
+.titled-pane > .title > .arrow-button .arrow {
+    -fx-background-color: #94a3b8;
+}
+
+.titled-pane > .content {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cbd5e1;
+    -fx-border-width: 0 1 1 1;
+    -fx-background-radius: 0 0 6 6;
+    -fx-border-radius: 0 0 6 6;
+}
+
+/* Etykiety i pola tekstowe */
+.label {
+    -fx-text-fill: #334155;
+    -fx-font-weight: bold;
+}
+
+.text-field {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-text-fill: #0f172a;
+    -fx-padding: 5 8 5 8;
+}
+
+/* Lista rozwijana (ComboBox) */
+.combo-box {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.combo-box:hover {
+    -fx-border-color: #64748b;
+}
+
+/* Bazowy wygląd wszystkich przycisków */
+.button {
+    -fx-background-color: #475569;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 6 12 6 12;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 4, 0, 0, 1);
+}
+
+.button:pressed {
+    -fx-translate-y: 1;
+}
+
+/* Zielone przyciski: Włącz, Dodaj nowy, Zwiększ bieg, Dodaj gazu */
+#startButton, #addCarButton, #gearUpButton, #gasUpButton {
+    -fx-background-color: #16a34a;
+}
+
+#startButton:hover, #addCarButton:hover, #gearUpButton:hover, #gasUpButton:hover {
+    -fx-background-color: #15803d;
+}
+
+/* Czerwone przyciski: Wyłącz, Usuń */
+#stopButton, #deleteCarButton {
+    -fx-background-color: #dc2626;
+}
+
+#stopButton:hover, #deleteCarButton:hover {
+    -fx-background-color: #b91c1c;
+}
+
+/* Pomarańczowe przyciski: Zmniejsz bieg, Ujmij gazu */
+#gearDownButton, #gasDownButton {
+    -fx-background-color: #d97706;
+}
+
+#gearDownButton:hover, #gasDownButton:hover {
+    -fx-background-color: #b45309;
+}
+
+/* Niebieskie przyciski: Sprzęgło */
+#clutchPressButton {
+    -fx-background-color: #2563eb;
+}
+
+#clutchPressButton:hover {
+    -fx-background-color: #1d4ed8;
+}
+
+#clutchReleaseButton {
+    -fx-background-color: #0284c7;
+}
+
+#clutchReleaseButton:hover {
+    -fx-background-color: #0369a1;
+}
+
+/* Zielona mapa z delikatnym gradientem */
+#mapPane {
+    -fx-background-color: linear-gradient(to bottom right, #bbf7d0, #86efac);
+}
