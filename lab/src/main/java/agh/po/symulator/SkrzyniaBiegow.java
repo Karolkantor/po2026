@@ -21,10 +21,9 @@ public class SkrzyniaBiegow extends Komponent {
         this.aktualnyBieg = 0;
     }
 
-    public boolean zwiekszBieg() {
+    public boolean zwiekszBieg() throws SprzegloException {
         if (!sprzeglo.isWcisniete()) {
-            System.out.println("  [!] Nie można zmienić biegu - sprzęgło nie jest wciśnięte.");
-            return false;
+            throw new SprzegloException("Nie można zmienić biegu - sprzęgło nie jest wciśnięte.");
         }
         if (aktualnyBieg >= iloscBiegow) {
             System.out.println("  [!] Już jest najwyższy bieg.");
@@ -34,10 +33,9 @@ public class SkrzyniaBiegow extends Komponent {
         return true;
     }
 
-    public boolean zmniejszBieg() {
+    public boolean zmniejszBieg() throws SprzegloException {
         if (!sprzeglo.isWcisniete()) {
-            System.out.println("  [!] Nie można zmienić biegu - sprzęgło nie jest wciśnięte.");
-            return false;
+            throw new SprzegloException("Nie można zmienić biegu - sprzęgło nie jest wciśnięte.");
         }
         if (aktualnyBieg == WSTECZNY) {
             System.out.println("  [!] Już jest wsteczny.");

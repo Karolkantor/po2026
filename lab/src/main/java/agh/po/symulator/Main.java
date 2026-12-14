@@ -1,7 +1,7 @@
 package agh.po.symulator;
 
 public class Main {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws SprzegloException {
         // 1. Tworzymy samochód z komponentów
         Sprzeglo sprzeglo = new Sprzeglo("Sprzęgło Sachs", 8.5, 1200);
         SkrzyniaBiegow skrzynia = new SkrzyniaBiegow("Skrzynia 5-biegowa", 52, 4500, sprzeglo);
@@ -18,7 +18,11 @@ public class Main {
 
         // 3. Zmiana biegów (najpierw próba bez sprzęgła)
         System.out.println("\n--- Zmiana biegu bez sprzęgła ---");
-        skrzynia.zwiekszBieg();
+        try {
+            skrzynia.zwiekszBieg();
+        } catch (SprzegloException e) {
+            System.out.println("  [!] " + e.getMessage());
+        }
 
         System.out.println("\n--- Jazda ---");
         sprzeglo.wcisnij();

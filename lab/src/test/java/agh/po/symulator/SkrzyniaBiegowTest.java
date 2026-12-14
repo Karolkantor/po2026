@@ -8,12 +8,16 @@ public class SkrzyniaBiegowTest {
     @Test
     public void bezSprzeglaNieMoznaZmienicBiegu() {
         SkrzyniaBiegow sk = new SkrzyniaBiegow();
-        assertFalse(sk.zwiekszBieg());
-        assertEquals(0, sk.getAktBieg());
+        try {
+            sk.zwiekszBieg();
+            fail("Oczekiwano wyjątku SprzegloException");
+        } catch (SprzegloException e) {
+            assertEquals(0, sk.getAktBieg());
+        }
     }
 
     @Test
-    public void zeSprzeglemMoznaZwiekszycBieg() {
+    public void zeSprzeglemMoznaZwiekszycBieg() throws SprzegloException {
         SkrzyniaBiegow sk = new SkrzyniaBiegow();
         sk.getSprzeglo().wcisnij();
         assertTrue(sk.zwiekszBieg());
@@ -21,7 +25,7 @@ public class SkrzyniaBiegowTest {
     }
 
     @Test
-    public void nieMoznaPrzekroczycNajwyzszegoBiegu() {
+    public void nieMoznaPrzekroczycNajwyzszegoBiegu() throws SprzegloException {
         SkrzyniaBiegow sk = new SkrzyniaBiegow();
         sk.getSprzeglo().wcisnij();
         for (int i = 0; i < sk.getIloscBiegow(); i++) {
@@ -32,7 +36,7 @@ public class SkrzyniaBiegowTest {
     }
 
     @Test
-    public void nieMoznaZejscPonizejLuzu() {
+    public void nieMoznaZejscPonizejLuzu() throws SprzegloException {
         SkrzyniaBiegow sk = new SkrzyniaBiegow();
         sk.getSprzeglo().wcisnij();
         assertFalse(sk.zmniejszBieg());
@@ -40,7 +44,7 @@ public class SkrzyniaBiegowTest {
     }
 
     @Test
-    public void przelozenieRosnieZBiegiemALuzMaZero() {
+    public void przelozenieRosnieZBiegiemALuzMaZero() throws SprzegloException {
         SkrzyniaBiegow sk = new SkrzyniaBiegow();
         assertEquals(0.0, sk.getAktPrzelozenie(), 0.0);   // luz
         sk.getSprzeglo().wcisnij();
@@ -53,7 +57,7 @@ public class SkrzyniaBiegowTest {
     }
 
     @Test
-    public void zerujBiegUstawiaLuz() {
+    public void zerujBiegUstawiaLuz() throws SprzegloException {
         SkrzyniaBiegow sk = new SkrzyniaBiegow();
         sk.getSprzeglo().wcisnij();
         sk.zwiekszBieg();
